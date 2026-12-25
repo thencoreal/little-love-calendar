@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f4">
+  <link rel="icon" href="data:,">
+  <title>A little something for you</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #4c303b;
+      --muted: #876e77;
+      --rose: #b75470;
+      --rose-dark: #963d59;
+      --paper: #fffdfb;
+      --blush: #fff1f1;
+      --line: #f0dce0;
+      --shadow: 0 18px 50px #71384c14;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 36px 20px 56px;
+      background:
+        radial-gradient(ellipse at 10% 10%, #fce8e9 0, transparent 34rem),
+        radial-gradient(ellipse at 95% 85%, #f9e8df 0, transparent 30rem),
+        #fff8f4;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+
+    .page { width: min(900px, 100%); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose);
+      font: 700 0.73rem/1.4 system-ui, sans-serif;
+      letter-spacing: 0.17em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 7vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      text-align: center;
+    }
+
+    .intro {
+      max-width: 560px;
+      margin: 14px auto 30px;
+      color: var(--muted);
+      font: 1rem/1.65 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .card {
+      padding: clamp(20px, 5vw, 38px);
+      border: 1px solid #f2e2e2;
+      border-radius: 24px;
+      background: #fffdfbeF;
+      box-shadow: var(--shadow);
+    }
+
+    .field-label {
+      display: block;
+      margin: 0 0 8px;
+      font: 700 0.9rem/1.4 system-ui, sans-serif;
+    }
+
+    .name-field, .message-field {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+
+    .name-field { padding: 12px 14px; }
+    .message-field {
+      min-height: 104px;
+      padding: 12px 13px;
+      resize: vertical;
+      font: 0.94rem/1.55 system-ui, sans-serif;
+    }
+
+    .name-field:focus, .message-field:focus {
+      border-color: #ce8195;
+      box-shadow: 0 0 0 3px #ce81951c;
+    }
+
+    .hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font: 0.8rem/1.5 system-ui, sans-serif;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 26px 0 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font: 0.78rem/1.4 system-ui, sans-serif;
+    }
+
+    .editor-grid, .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .editor-day {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #f3e5e5;
+      border-radius: 15px;
+      background: #fffaf9;
+    }
+
+    .editor-day label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      font: 700 0.85rem/1.4 system-ui, sans-serif;
+    }
+
+    .day-dot {
+      display: inline-grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--rose-dark);
+      font-size: 0.78rem;
+    }
+
+    .editor-day .message-field { min-height: 91px; }
+    .counter {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font: 0.72rem/1.4 system-ui, sans-serif;
+      text-align: right;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 700 0.88rem/1.3 system-ui, sans-serif;
+      text-decoration: none;
+      transition: transform 150ms, background 150ms;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--rose); color: white; }
+    .button-primary:hover { background: var(--rose-dark); }
+    .button-secondary { border-color: var(--line); background: white; }
+    .button-secondary:hover { background: var(--blush); }
+
+    .share-result {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff8f7;
+    }
+
+    .share-result[hidden] { display: none; }
+    .share-result p {
+      margin: 0 0 9px;
+      font: 0.86rem/1.5 system-ui, sans-serif;
+    }
+
+    .share-url {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--muted);
+      font: 0.76rem/1.4 ui-monospace, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      min-height: 1.4em;
+      margin: 12px 0 0;
+      color: var(--rose-dark);
+      font: 0.84rem/1.5 system-ui, sans-serif;
+    }
+
+    .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .calendar-door {
+      position: relative;
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      border: 1px solid #efdadd;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff 0%, #fff4f3 100%);
+      box-shadow: 0 5px 14px #71384c0a;
+      cursor: pointer;
+      transition: transform 160ms, box-shadow 160ms, border-color 160ms;
+    }
+
+    .calendar-door:hover, .calendar-door:focus-visible {
+      transform: translateY(-3px);
+      border-color: #d598a6;
+      box-shadow: 0 12px 24px #71384c14;
+      outline: none;
+    }
+
+    .calendar-door .number {
+      color: var(--rose-dark);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .calendar-door .heart {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      color: #d89aaa;
+      font: 1rem/1 system-ui, sans-serif;
+    }
+
+    .calendar-note {
+      margin: 19px 0 0;
+      color: var(--muted);
+      font: 0.85rem/1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    dialog {
+      width: min(480px, calc(100% - 32px));
+      padding: 0;
+      border: 1px solid #f2dfe2;
+      border-radius: 22px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 80px #33152030;
+    }
+
+    dialog::backdrop { background: #3d23314f; backdrop-filter: blur(3px); }
+    .letter { padding: 32px; text-align: center; }
+    .letter .eyebrow { margin-bottom: 10px; }
+    .letter h2 { margin: 0 0 16px; font-size: 2rem; font-weight: 400; }
+    .letter-message {
+      margin: 0 0 25px;
+      color: #694e58;
+      font: 1rem/1.75 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .letter .button { min-width: 115px; }
+    .error-card { text-align: center; }
+    .error-card p { color: var(--muted); font: 1rem/1.6 system-ui, sans-serif; }
+
+    @media (max-width: 620px) {
+      body { padding: 26px 14px 40px; }
+      .editor-grid { grid-template-columns: 1fr; gap: 9px; }
+      .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .calendar-door { min-height: 100px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .actions .button { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="app">
+    <p class="eyebrow">A little countdown, made with love</p>
+    <h1 id="page-title">A little something for you</h1>
+    <p class="intro" id="page-intro">Fourteen little surprises, just for you. Pick a number and open a note.</p>
+    <section class="card" id="content" aria-live="polite"></section>
+  </main>
+
+  <dialog id="letter-dialog" aria-labelledby="letter-title">
+    <div class="letter">
+      <p class="eyebrow">A little note for you</p>
+      <h2 id="letter-title"></h2>
+      <p class="letter-message" id="letter-message"></p>
+      <button class="button button-primary" id="close-letter" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const DAY_COUNT = 14;
+    const MAX_MESSAGE_LENGTH = 250;
+    const STORAGE_KEY = "little-love-calendar-draft-v1";
+    const content = document.querySelector("#content");
+    const dialog = document.querySelector("#letter-dialog");
+    const pageTitle = document.querySelector("#page-title");
+    const pageIntro = document.querySelector("#page-intro");
+    const closeLetter = document.querySelector("#close-letter");
+
+    function encodeCalendar(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+    }
+
+    function decodeCalendar(encoded) {
+      const base64 = encoded.replaceAll("-", "+").replaceAll("_", "/");
+      const binary = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (
+        !data ||
+        typeof data.name !== "string" ||
+        !Array.isArray(data.messages) ||
+        data.messages.length !== DAY_COUNT ||
+        data.messages.some(message => typeof message !== "string" || message.length > MAX_MESSAGE_LENGTH)
+      ) {
+        throw new Error("This calendar link doesn't contain a valid set of notes.");
+      }
+      return { name: data.name.slice(0, 40), messages: data.messages };
+    }
+
+    function loadDraft() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.messages) && saved.messages.length === DAY_COUNT) {
+          return {
+            name: typeof saved.name === "string" ? saved.name.slice(0, 40) : "",
+            messages: saved.messages.map(message => typeof message === "string" ? message.slice(0, MAX_MESSAGE_LENGTH) : "")
+          };
+        }
+      } catch {
+        // Ignore an unavailable or malformed local draft and start with a fresh one.
+      }
+      return { name: "", messages: Array(DAY_COUNT).fill("") };
+    }
+
+    function saveDraft(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {
+        // Editing and link creation still work when local storage is unavailable.
+      }
+    }
+
+    function renderEditor() {
+      pageTitle.textContent = "Make her a little calendar";
+      pageIntro.textContent = "Add a personal note to each day, then make a link to send her. Your notes stay in your browser and in the link—not in the public website.";
+      const draft = loadDraft();
+
+      content.innerHTML = `
+        <label class="field-label" for="recipient-name">What should the calendar call her?</label>
+        <input class="name-field" id="recipient-name" maxlength="40" autocomplete="off" placeholder="My favorite person" value="">
+        <p class="hint">This appears in the little heading above her calendar.</p>
+        <div class="section-heading">
+          <h2>Write your 14 notes</h2>
+          <span>Each note can be up to ${MAX_MESSAGE_LENGTH} characters.</span>
+        </div>
+        <div class="editor-grid" id="editor-grid"></div>
+        <div class="actions">
+          <button class="button button-primary" id="make-link" type="button">Make her calendar link</button>
+          <button class="button button-secondary" id="preview" type="button">Preview calendar</button>
+        </div>
+        <div class="share-result" id="share-result" hidden>
+          <p><strong>Her calendar is ready.</strong> Copy this link and send it to her. Anyone with the link can read the notes.</p>
+          <input class="share-url" id="share-url" readonly aria-label="Calendar link">
+          <div class="actions">
+            <button class="button button-primary" id="copy-link" type="button">Copy link</button>
+          </div>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      `;
+
+      const nameInput = document.querySelector("#recipient-name");
+      const grid = document.querySelector("#editor-grid");
+      nameInput.value = draft.name;
+      for (let day = 1; day <= DAY_COUNT; day++) {
+        const field = document.createElement("div");
+        field.className = "editor-day";
+        const label = document.createElement("label");
+        label.htmlFor = `message-${day}`;
+        const dot = document.createElement("span");
+        dot.className = "day-dot";
+        dot.textContent = day;
+        label.append(dot, document.createTextNode(` Day ${day}`));
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "message-field";
+        textarea.id = `message-${day}`;
+        textarea.maxLength = MAX_MESSAGE_LENGTH;
+        textarea.placeholder = "Write something sweet...";
+        textarea.value = draft.messages[day - 1];
+        textarea.setAttribute("aria-label", `Your note for day ${day}`);
+
+        const counter = document.createElement("span");
+        counter.className = "counter";
+        counter.textContent = `${textarea.value.length}/${MAX_MESSAGE_LENGTH}`;
+        textarea.addEventListener("input", () => {
+          counter.textContent = `${textarea.value.length}/${MAX_MESSAGE_LENGTH}`;
+          document.querySelector("#share-result").hidden = true;
+          saveDraft(readForm());
+        });
+
+        field.append(label, textarea, counter);
+        grid.append(field);
+      }
+
+      nameInput.addEventListener("input", () => {
+        document.querySelector("#share-result").hidden = true;
+        saveDraft(readForm());
+      });
+      document.querySelector("#make-link").addEventListener("click", makeLink);
+      document.querySelector("#preview").addEventListener("click", () => {
+        const data = readForm();
+        if (!hasAnyNote(data)) {
+          showStatus("Write at least one note before previewing your calendar.");
+          return;
+        }
+        renderCalendar(data, true);
+      });
+    }
+
+    function readForm() {
+      return {
+        name: document.querySelector("#recipient-name").value.trim().slice(0, 40),
+        messages: Array.from({ length: DAY_COUNT }, (_, index) =>
+          document.querySelector(`#message-${index + 1}`).value.slice(0, MAX_MESSAGE_LENGTH)
+        )
+      };
+    }
+
+    function hasAnyNote(data) {
+      return data.messages.some(message => message.trim().length > 0);
+    }
+
+    function showStatus(message) {
+      document.querySelector("#status").textContent = message;
+    }
+
+    function makeLink() {
+      const data = readForm();
+      if (!hasAnyNote(data)) {
+        showStatus("Write at least one note before making her link.");
+        return;
+      }
+      const shareUrl = new URL(window.location.href);
+      shareUrl.hash = `calendar=${encodeCalendar(data)}`;
+      document.querySelector("#share-url").value = shareUrl.href;
+      document.querySelector("#share-result").hidden = false;
+      showStatus("");
+      document.querySelector("#copy-link").addEventListener("click", copyLink, { once: true });
+      document.querySelector("#share-url").focus();
+      document.querySelector("#share-url").select();
+    }
+
+    async function copyLink() {
+      const shareUrl = document.querySelector("#share-url").value;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showStatus("Link copied—it's ready to send!");
+      } catch {
+        const field = document.querySelector("#share-url");
+        field.focus();
+        field.select();
+        showStatus("The link is selected. Copy it with Ctrl+C or Command+C.");
+      }
+    }
+
+    function renderCalendar(data, isPreview = false) {
+      pageTitle.textContent = data.name ? `For ${data.name}` : "A little something for you";
+      pageIntro.textContent = "Fourteen little surprises, just for you. Pick a number and open a note.";
+      content.replaceChildren();
+
+      const grid = document.createElement("div");
+      grid.className = "calendar-grid";
+      for (let day = 1; day <= DAY_COUNT; day++) {
+        const door = document.createElement("button");
+        door.type = "button";
+        door.className = "calendar-door";
+        door.setAttribute("aria-label", `Open day ${day}`);
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = day;
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = "♥";
+        door.append(number, heart);
+        door.addEventListener("click", () => openLetter(day, data.messages[day - 1]));
+        grid.append(door);
+      }
+      const note = document.createElement("p");
+      note.className = "calendar-note";
+      note.textContent = "Choose any number to open your note.";
+      content.append(grid, note);
+      if (isPreview) {
+        const back = document.createElement("button");
+        back.type = "button";
+        back.className = "button button-secondary";
+        back.textContent = "Back to editing";
+        back.style.display = "flex";
+        back.style.margin = "18px auto 0";
+        back.addEventListener("click", renderEditor);
+        content.append(back);
+      }
+    }
+
+    function openLetter(day, message) {
+      document.querySelector("#letter-title").textContent = `Day ${day}`;
+      document.querySelector("#letter-message").textContent = message || "A little blank space for a surprise that's still to come. ♥";
+      dialog.showModal();
+      closeLetter.focus();
+    }
+
+    closeLetter.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    const encodedCalendar = new URLSearchParams(window.location.hash.slice(1)).get("calendar");
+    if (encodedCalendar) {
+      try {
+        renderCalendar(decodeCalendar(encodedCalendar));
+      } catch {
+        pageTitle.textContent = "This calendar link needs a little help";
+        pageIntro.textContent = "It may be incomplete or out of date. Ask the person who made it to send you a fresh link.";
+        content.replaceChildren();
+        const error = document.createElement("div");
+        error.className = "error-card";
+        const message = document.createElement("p");
+        message.textContent = "We couldn't open these notes. The calendar creator can make a new link from the setup page.";
+        error.append(message);
+        content.append(error);
+      }
+    } else {
+      renderEditor();
+    }
+  </script>
+</body>
+</html>
