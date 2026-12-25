@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f4">
+  <meta name="theme-color" content="#f5faf3">
   <link rel="icon" href="data:,">
   <title>A little something for you</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #4c303b;
-      --muted: #876e77;
-      --rose: #b75470;
-      --rose-dark: #963d59;
+      --ink: #34443a;
+      --muted: #708075;
+      --green: #548361;
+      --green-dark: #3c6849;
       --paper: #fffdfb;
-      --blush: #fff1f1;
-      --line: #f0dce0;
-      --shadow: 0 18px 50px #71384c14;
+      --mint: #edf5ec;
+      --line: #dbe8d9;
+      --shadow: 0 18px 50px #385c3b14;
     }
 
     * { box-sizing: border-box; }
@@ -26,9 +26,9 @@
       margin: 0;
       padding: 36px 20px 56px;
       background:
-        radial-gradient(ellipse at 10% 10%, #fce8e9 0, transparent 34rem),
-        radial-gradient(ellipse at 95% 85%, #f9e8df 0, transparent 30rem),
-        #fff8f4;
+        radial-gradient(ellipse at 10% 10%, #e9f2e6 0, transparent 34rem),
+        radial-gradient(ellipse at 95% 85%, #edf3e9 0, transparent 30rem),
+        #f5faf3;
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
     }
@@ -39,7 +39,7 @@
     .page { width: min(900px, 100%); margin: 0 auto; }
     .eyebrow {
       margin: 0 0 12px;
-      color: var(--rose);
+      color: var(--green);
       font: 700 0.73rem/1.4 system-ui, sans-serif;
       letter-spacing: 0.17em;
       text-align: center;
@@ -64,7 +64,7 @@
 
     .card {
       padding: clamp(20px, 5vw, 38px);
-      border: 1px solid #f2e2e2;
+      border: 1px solid #e0eadc;
       border-radius: 24px;
       background: #fffdfbeF;
       box-shadow: var(--shadow);
@@ -95,8 +95,8 @@
     }
 
     .name-field:focus, .message-field:focus {
-      border-color: #ce8195;
-      box-shadow: 0 0 0 3px #ce81951c;
+      border-color: #8aab89;
+      box-shadow: 0 0 0 3px #8aab891c;
     }
 
     .hint {
@@ -133,9 +133,9 @@
     .editor-day {
       min-width: 0;
       padding: 13px;
-      border: 1px solid #f3e5e5;
+      border: 1px solid #e4ece1;
       border-radius: 15px;
-      background: #fffaf9;
+      background: #fbfdf9;
     }
 
     .editor-day label {
@@ -152,8 +152,8 @@
       height: 25px;
       place-items: center;
       border-radius: 50%;
-      background: var(--blush);
-      color: var(--rose-dark);
+      background: var(--mint);
+      color: var(--green-dark);
       font-size: 0.78rem;
     }
 
@@ -189,17 +189,17 @@
     }
 
     .button:hover { transform: translateY(-1px); }
-    .button-primary { background: var(--rose); color: white; }
-    .button-primary:hover { background: var(--rose-dark); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
     .button-secondary { border-color: var(--line); background: white; }
-    .button-secondary:hover { background: var(--blush); }
+    .button-secondary:hover { background: var(--mint); }
 
     .share-result {
       margin-top: 16px;
       padding: 16px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: #fff8f7;
+      background: #f7fbf5;
     }
 
     .share-result[hidden] { display: none; }
@@ -224,7 +224,7 @@
     .status {
       min-height: 1.4em;
       margin: 12px 0 0;
-      color: var(--rose-dark);
+      color: var(--green-dark);
       font: 0.84rem/1.5 system-ui, sans-serif;
     }
 
@@ -234,23 +234,23 @@
       display: grid;
       min-height: 112px;
       place-items: center;
-      border: 1px solid #efdadd;
+      border: 1px solid #dce8d9;
       border-radius: 18px;
-      background: linear-gradient(145deg, #fff 0%, #fff4f3 100%);
-      box-shadow: 0 5px 14px #71384c0a;
+      background: linear-gradient(145deg, #fff 0%, #f1f7ef 100%);
+      box-shadow: 0 5px 14px #385c3b0a;
       cursor: pointer;
       transition: transform 160ms, box-shadow 160ms, border-color 160ms;
     }
 
     .calendar-door:hover, .calendar-door:focus-visible {
       transform: translateY(-3px);
-      border-color: #d598a6;
-      box-shadow: 0 12px 24px #71384c14;
+      border-color: #91b28f;
+      box-shadow: 0 12px 24px #385c3b14;
       outline: none;
     }
 
     .calendar-door .number {
-      color: var(--rose-dark);
+      color: var(--green-dark);
       font-size: clamp(1.8rem, 5vw, 2.5rem);
     }
 
@@ -258,7 +258,7 @@
       position: absolute;
       right: 12px;
       bottom: 8px;
-      color: #d89aaa;
+      color: #82a983;
       font: 1rem/1 system-ui, sans-serif;
     }
 
@@ -272,20 +272,20 @@
     dialog {
       width: min(480px, calc(100% - 32px));
       padding: 0;
-      border: 1px solid #f2dfe2;
+      border: 1px solid #dfeadd;
       border-radius: 22px;
       background: var(--paper);
       color: var(--ink);
-      box-shadow: 0 24px 80px #33152030;
+      box-shadow: 0 24px 80px #253d2930;
     }
 
-    dialog::backdrop { background: #3d23314f; backdrop-filter: blur(3px); }
+    dialog::backdrop { background: #243b2b4f; backdrop-filter: blur(3px); }
     .letter { padding: 32px; text-align: center; }
     .letter .eyebrow { margin-bottom: 10px; }
     .letter h2 { margin: 0 0 16px; font-size: 2rem; font-weight: 400; }
     .letter-message {
       margin: 0 0 25px;
-      color: #694e58;
+      color: #506353;
       font: 1rem/1.75 system-ui, sans-serif;
       overflow-wrap: anywhere;
       white-space: pre-wrap;
